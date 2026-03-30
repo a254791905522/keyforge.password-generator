@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | KeyForge - Password Generator</title>
+    <style>
+        :root {
+            --bg-vault: #0b0f1a;
+            --bg-panel: rgba(16, 24, 48, 0.65);
+            --bg-card: rgba(255, 255, 255, 0.035);
+            --text-primary: #e8eaf6;
+            --text-body: #a0a5cc;
+            --text-muted: #6b70a0;
+            --accent-emerald: #00e676;
+            --accent-teal: #18ffff;
+            --accent-gold: #ffd740;
+            --accent-violet: #7c4dff;
+            --accent-rose: #ff5252;
+            --accent-sky: #40c4ff;
+            --glow-emerald: rgba(0, 230, 118, 0.2);
+            --glow-teal: rgba(24, 255, 255, 0.15);
+            --glow-violet: rgba(124, 77, 255, 0.15);
+            --border-dim: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(0, 230, 118, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-vault);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 10% 5%, var(--glow-emerald) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 35% at 95% 95%, var(--glow-violet) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 230, 118, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 230, 118, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+        nav {
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(11, 15, 26, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .nav-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+            box-shadow: 0 0 14px var(--glow-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .nav-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .nav-home {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-home:hover { text-decoration: underline; }
+
+        .wrapper {
+            flex: 1;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 44px 24px 72px;
+        }
+
+        .hero-header {
+            margin-bottom: 44px;
+            padding: 40px;
+            border-radius: 24px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::after {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,230,118,0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-emerald);
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-header p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .trust-item {
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .trust-item:hover { border-color: var(--border-glow); }
+
+        .trust-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .trust-label {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .trust-item:nth-child(1) .trust-label { color: var(--accent-emerald); }
+        .trust-item:nth-child(2) .trust-label { color: var(--accent-teal); }
+        .trust-item:nth-child(3) .trust-label { color: var(--accent-violet); }
+        .trust-item:nth-child(4) .trust-label { color: var(--accent-gold); }
+
+        .trust-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .policy-section {
+            margin-bottom: 24px;
+            padding: 28px 32px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            position: relative;
+            transition: border-color 0.3s;
+        }
+
+        .policy-section:hover { border-color: rgba(0, 230, 118, 0.12); }
+
+        .policy-section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .policy-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+            color: #fff;
+        }
+
+        .policy-section:nth-child(1) .policy-num { background: linear-gradient(135deg, var(--accent-emerald), #00c853); }
+        .policy-section:nth-child(2) .policy-num { background: linear-gradient(135deg, var(--accent-teal), #00b8d4); }
+        .policy-section:nth-child(3) .policy-num { background: linear-gradient(135deg, var(--accent-violet), #6200ea); }
+        .policy-section:nth-child(4) .policy-num { background: linear-gradient(135deg, var(--accent-gold), #ffab00); color: #1a1a2e; }
+        .policy-section:nth-child(5) .policy-num { background: linear-gradient(135deg, var(--accent-sky), #0091ea); }
+        .policy-section:nth-child(6) .policy-num { background: linear-gradient(135deg, var(--accent-rose), #d50000); }
+        .policy-section:nth-child(7) .policy-num { background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal)); }
+        .policy-section:nth-child(8) .policy-num { background: linear-gradient(135deg, var(--accent-violet), var(--accent-sky)); }
+
+        .policy-section-header h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .policy-section p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .policy-section p:last-child { margin-bottom: 0; }
+
+        .policy-section ul {
+            margin: 8px 0 12px 20px;
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.8;
+        }
+
+        .policy-section li + li { margin-top: 4px; }
+
+        .policy-section a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .policy-section a:hover { text-decoration: underline; }
+
+        .highlight-box {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: rgba(0, 230, 118, 0.06);
+            border: 1px solid rgba(0, 230, 118, 0.12);
+            font-size: 13px;
+            color: var(--accent-emerald);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-cta {
+            margin-top: 40px;
+            padding: 36px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(0,230,118,0.06), rgba(124,77,255,0.06));
+            border: 1px solid rgba(0, 230, 118, 0.12);
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-cta p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-teal));
+            color: #0b0f1a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 24px var(--glow-emerald);
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px var(--glow-emerald);
+        }
+
+        footer {
+            padding: 20px 24px 28px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            background: rgba(11, 15, 26, 0.88);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-dim);
+        }
+
+        footer a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 700px) {
+            .wrapper { padding-inline: 16px; }
+            .hero-header { padding: 28px 22px; }
+            .hero-header h1 { font-size: 28px; }
+            .trust-strip { grid-template-columns: repeat(2, 1fr); }
+            .policy-section { padding: 22px 20px; }
+        }
+
+        @media (max-width: 460px) {
+            .trust-strip { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <div class="page">
+        <nav>
+            <div class="nav-icon">🔑</div>
+            <span class="nav-title">KeyForge &middot; Privacy Policy</span>
+            <a class="nav-home" href="/index.html">&larr; Back to Home</a>
+        </nav>
+
+        <div class="wrapper">
+            <header class="hero-header">
+                <div class="hero-header-badge">🛡️ Privacy First</div>
+                <h1>Privacy Policy</h1>
+                <p>
+                    Effective Date: March 30, 2026<br>
+                    This Privacy Policy describes how KeyForge - Password Generator handles your information.
+                    KeyForge is committed to absolute transparency and privacy — your data belongs to you and only you.
+                </p>
+            </header>
+
+            <div class="trust-strip">
+                <div class="trust-item">
+                    <div class="trust-icon">🚫</div>
+                    <div class="trust-label">No Data Collected</div>
+                    <div class="trust-desc">We collect nothing from you</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">📱</div>
+                    <div class="trust-label">Device-Only Storage</div>
+                    <div class="trust-desc">Everything stays on your phone</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">🔒</div>
+                    <div class="trust-label">No Accounts</div>
+                    <div class="trust-desc">No sign-up or login required</div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">🕵️</div>
+                    <div class="trust-label">Zero Tracking</div>
+                    <div class="trust-desc">No analytics, no ads, no trackers</div>
+                </div>
+            </div>
+
+            <div class="policy-sections">
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">1</div>
+                        <h2>Our Privacy Commitment</h2>
+                    </div>
+                    <p>
+                        KeyForge was designed with a fundamental principle: your passwords are yours alone.
+                        We built this app specifically so that no data ever needs to leave your device.
+                        There are no servers, no databases, no cloud infrastructure on our side that store
+                        or process your information.
+                    </p>
+                    <div class="highlight-box">
+                        ✓ The developer does not collect any data from this app.
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">2</div>
+                        <h2>Information We Do Not Collect</h2>
+                    </div>
+                    <p>
+                        KeyForge does not collect, transmit, or store any of the following:
+                    </p>
+                    <ul>
+                        <li>Personal identification information (name, email address, phone number)</li>
+                        <li>Passwords or any credentials you generate or store within the app</li>
+                        <li>Device identifiers, IP addresses, or location data</li>
+                        <li>Usage analytics, behavioral data, or browsing history</li>
+                        <li>Advertising identifiers or cross-app tracking data</li>
+                    </ul>
+                    <p>
+                        All passwords generated and saved within KeyForge are stored exclusively in local
+                        storage on your device and are never transmitted over any network.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">3</div>
+                        <h2>Local Data Storage</h2>
+                    </div>
+                    <p>
+                        KeyForge stores all data — including generated passwords, custom titles, user preferences,
+                        and trash history — locally on your device. This data is protected by your device's
+                        built-in security features, including optional Face ID authentication that you can
+                        enable within the app.
+                    </p>
+                    <p>
+                        The auto-close timer feature (15 seconds, 30 seconds, or 1 minute) ensures that
+                        password details are automatically hidden after being viewed, adding an extra layer
+                        of on-device protection.
+                    </p>
+                    <div class="highlight-box">
+                        ⚠️ If you delete KeyForge, all saved passwords are permanently erased and cannot be recovered.
+                    </div>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">4</div>
+                        <h2>Third-Party Services</h2>
+                    </div>
+                    <p>
+                        KeyForge does not integrate any third-party analytics services, advertising networks,
+                        or tracking SDKs. The app operates entirely independently without communicating with
+                        external servers.
+                    </p>
+                    <p>
+                        The app is distributed through the Apple App Store, which may collect its own data as
+                        described in <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.
+                        This data collection by Apple is outside of our control and is governed by Apple's own
+                        terms and practices.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">5</div>
+                        <h2>Data Security</h2>
+                    </div>
+                    <p>
+                        Since all data remains on your device, the security of your passwords depends on your
+                        device's own security measures. We strongly recommend:
+                    </p>
+                    <ul>
+                        <li>Enabling Face ID authentication within KeyForge for an added layer of protection</li>
+                        <li>Keeping your device's operating system up to date</li>
+                        <li>Using a strong device passcode</li>
+                        <li>Enabling the auto-close timer to automatically lock password details after viewing</li>
+                    </ul>
+                    <p>
+                        KeyForge does not have the ability to access, recover, or reset your stored passwords.
+                        No one — including us — can retrieve your data remotely.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">6</div>
+                        <h2>Children's Privacy</h2>
+                    </div>
+                    <p>
+                        KeyForge is rated 9+ on the App Store and does not target children. Since we do not
+                        collect any personal data whatsoever, there is no risk of collecting information from
+                        minors. The app contains no social features, no user accounts, and no ability to
+                        communicate personal information through the app.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">7</div>
+                        <h2>Your Rights</h2>
+                    </div>
+                    <p>
+                        Since KeyForge does not collect or process any personal data, traditional data subject
+                        rights (such as access, correction, or deletion requests under GDPR, CCPA, or similar
+                        regulations) are not applicable. Your data exists solely on your device, and you have
+                        full control over it at all times.
+                    </p>
+                    <p>
+                        You can delete all app data at any time simply by deleting the app from your device.
+                        You can also remove individual passwords within the app, which will be moved to a
+                        30-day trash before permanent deletion.
+                    </p>
+                </div>
+
+                <div class="policy-section">
+                    <div class="policy-section-header">
+                        <div class="policy-num">8</div>
+                        <h2>Policy Updates</h2>
+                    </div>
+                    <p>
+                        We may update this Privacy Policy from time to time to reflect changes in the app or
+                        applicable laws. Any updates will be posted on this page with a revised effective date.
+                        We encourage you to review this page periodically. Our core commitment to collecting
+                        zero data will not change.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-cta">
+                <h2>Questions About Your Privacy?</h2>
+                <p>
+                    We take your privacy seriously. If you have any questions or concerns about this
+                    Privacy Policy or how KeyForge handles your data, please do not hesitate to reach out.
+                </p>
+                <a class="contact-btn" href="mailto:apollo.kashi999@proton.me">
+                    ✉ apollo.kashi999@proton.me
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            &copy; <span id="year"></span> Password Generator By LOOWZ &middot;
+            <a href="/index.html">Home</a> &middot;
+            <a href="mailto:apollo.kashi999@proton.me">Contact</a>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear().toString();
+    </script>
+</body>
+
+</html>
